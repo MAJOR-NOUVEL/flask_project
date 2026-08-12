@@ -1,19 +1,13 @@
 from flask import Flask, render_template
-from sqlalchemy import SQLAlchemy
-from datetime import datetime
+
+
 
 app = Flask(__name__)
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///data.db'
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-db = SQLAlchemy(app)
 
 
-class user(db.model):
-    srno = db.column(db.integer, primary_key=True)
-    title = db.column(db.String(100), nullable=False)
-    desc = db.column(db.String(500), nullable=False)
-    date_created = db.column(db.DateTime, default=datetime.utcnow)
+
+
 
 
 @app.route('/')
